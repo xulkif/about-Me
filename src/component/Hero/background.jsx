@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 
 const MovingBackground = () => {
@@ -13,7 +12,7 @@ const MovingBackground = () => {
       {stars.map(star => (
         <motion.div
           key={star.id}
-          className="absolute bg-white rounded-full"
+          className="absolute bg-blue-500/25 dark:bg-white rounded-full"
           style={{
             width: `${star.size}px`,
             height: `${star.size}px`,

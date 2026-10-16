@@ -3,51 +3,53 @@ import { useState } from "react";
 
 const skillCategories = [
   {
-    name: "Frontend",
+    name: "Power Platform Core Ecosystem",
     skills: [
-      { name: "React", level: 90, color: "#61DAFB" },
-      { name: "JavaScript", level: 85, color: "#F7DF1E" },
-      { name: "TypeScript", level: 80, color: "#3178C6" },
-      { name: "HTML/CSS", level: 95, color: "#E34F26" },
-      { name: "Tailwind CSS", level: 88, color: "#06B6D4" },
-      { name: "Next.js", level: 75, color: "#000000" }
+      { name: "Power Apps (Canvas & Model-Driven)", level: 95, color: "#742774" },
+      { name: "Power Automate (Cloud Flows & Approvals)", level: 94, color: "#0066FF" },
+      { name: "Power BI & DAX Calculations", level: 88, color: "#F2C811" },
+      { name: "Microsoft Dataverse Architecture", level: 90, color: "#0078D4" },
+      { name: "SharePoint Online Solutions & Lists", level: 92, color: "#038387" },
+      { name: "Copilot Studio & AI Builder", level: 85, color: "#8E44AD" }
     ]
   },
   {
-    name: "Backend",
+    name: "Enterprise Integration & Governance",
     skills: [
-      { name: "Node.js", level: 85, color: "#339933" },
-      { name: "Express.js", level: 80, color: "#000000" },
-      { name: "Java", level: 75, color: "#ED8B00" },
-      { name: "C++", level: 70, color: "#00599C" },
-      { name: "MongoDB", level: 75, color: "#47A248" },
-      { name: "MYSql", level: 70, color: "#336791" }
+      { name: "Custom Connectors & REST APIs", level: 90, color: "#3B82F6" },
+      { name: "Business Process Flows (BPF)", level: 92, color: "#8B5CF6" },
+      { name: "Dataverse Role-Based Security", level: 94, color: "#10B981" },
+      { name: "Power Platform ALM & Solutions", level: 88, color: "#F59E0B" },
+      { name: "Office 365 & Teams Automation", level: 90, color: "#0078D4" },
+      { name: "Automated Approval Pipelines", level: 95, color: "#EC4899" }
     ]
   },
   {
-    name: "Tools & Others",
+    name: "Software & Technical Foundation",
     skills: [
-      { name: "Git", level: 90, color: "#F05032" },
-      { name: "PowerApp", level: 75, color: "#5391FE" },
-      { name: "OpenGL", level: 65, color: "#5586A4" },
-      { name: "Figma", level: 75, color: "#F24E1E" }
+      { name: "JavaScript & PCF Components", level: 86, color: "#F7DF1E" },
+      { name: "React & Modern Web", level: 88, color: "#61DAFB" },
+      { name: "SQL & Relational Data Modeling", level: 85, color: "#336791" },
+      { name: "Git & GitHub Actions CI/CD", level: 90, color: "#F05032" },
+      { name: "PowerShell & CLI Automation", level: 82, color: "#5391FE" },
+      { name: "HTML/CSS & Responsive UI", level: 92, color: "#06B6D4" }
     ]
   }
 ];
 
 const additionalSkills = [
-  { name: "RESTful APIs", icon: "🌐" },
-  { name: "GraphQL", icon: "📊" },
-  { name: "Redux", icon: "🔄" },
-  { name: "Framer Motion", icon: "✨" },
-  { name: "Responsive Design", icon: "📱" },
-  { name: "SEO", icon: "🔍" },
-  { name: "Performance Optimization", icon: "⚡" },
-  { name: "Testing", icon: "🧪" },
-  { name: "CI/CD", icon: "🚀" },
-  { name: "Agile/Scrum", icon: "📋" },
-  { name: "Object-Oriented Programming", icon: "🏗️" },
-  { name: "Data Structures & Algorithms", icon: "📈" }
+  { name: "Dataverse Security Roles", icon: "🔒" },
+  { name: "Business Process Flows", icon: "🔄" },
+  { name: "Custom API Connectors", icon: "🌐" },
+  { name: "Cloud Approval Pipelines", icon: "⚡" },
+  { name: "Power Platform ALM", icon: "🚀" },
+  { name: "SharePoint Modern Lists", icon: "📁" },
+  { name: "Desktop RPA Workflows", icon: "⚙️" },
+  { name: "DAX Modeling & Metrics", icon: "📊" },
+  { name: "PCF Custom Components", icon: "🧩" },
+  { name: "Office 365 Connectors", icon: "✉️" },
+  { name: "Agile / Scrum Delivery", icon: "📋" },
+  { name: "Remote Team Collaboration", icon: "🌍" }
 ];
 
 export default function Skills() {
@@ -66,7 +68,7 @@ export default function Skills() {
           My <span className="bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] bg-clip-text text-transparent">Skills</span>
         </h2>
         <p className="text-xl text-[var(--color-text-secondary)] max-w-2xl mx-auto">
-          A comprehensive overview of my technical skills and expertise in modern web development.
+          A comprehensive overview of my technical expertise across the Microsoft Power Platform, enterprise cloud integrations, and software engineering.
         </p>
       </motion.div>
 
@@ -85,7 +87,7 @@ export default function Skills() {
             className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
               activeCategory === index
                 ? "bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-white shadow-lg shadow-blue-500/25"
-                : "glass text-[var(--color-text-secondary)] hover:bg-white/10 hover:text-white"
+                : "glass text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40"
             }`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -188,9 +190,9 @@ export default function Skills() {
             viewport={{ once: true }}
           >
             <div className="text-4xl mb-4">🎯</div>
-            <h4 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">Problem Solving</h4>
+            <h4 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">Enterprise Automation</h4>
             <p className="text-[var(--color-text-secondary)]">
-              Strong analytical skills with a proven track record of solving complex technical challenges.
+              Proven track record replacing manual spreadsheet bottlenecks with auditable, automated Power Platform workflows.
             </p>
           </motion.div>
           
@@ -202,9 +204,9 @@ export default function Skills() {
             viewport={{ once: true }}
           >
             <div className="text-4xl mb-4">🚀</div>
-            <h4 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">Fast Learning</h4>
+            <h4 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">Rapid Delivery & ALM</h4>
             <p className="text-[var(--color-text-secondary)]">
-              Quick to adapt to new technologies and frameworks, always staying current with industry trends.
+              Accelerating solution deployment with managed Solution packaging, environment segregation, and CI/CD pipelines.
             </p>
           </motion.div>
           
@@ -215,10 +217,10 @@ export default function Skills() {
             transition={{ duration: 0.6, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <div className="text-4xl mb-4">🤝</div>
-            <h4 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">Team Collaboration</h4>
+            <div className="text-4xl mb-4">🌍</div>
+            <h4 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">Remote Collaboration</h4>
             <p className="text-[var(--color-text-secondary)]">
-              Excellent communication skills and experience working in agile development teams.
+              Disciplined self-management, proactive asynchronous communication, and reliable execution across global time zones.
             </p>
           </motion.div>
         </div>

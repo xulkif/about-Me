@@ -1,6 +1,3 @@
-// Portfolio.js
-import React from 'react';
-import MovingBackground from './background';
 
 const Portfolio = () => {
   return (

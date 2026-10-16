@@ -4,10 +4,10 @@ import { Mail, Phone, MapPin, Send, Github, Linkedin, MessageCircle } from "luci
 import emailjs from 'emailjs-com';
 
 export default function Contact() {
-  // EmailJS Configuration - REPLACE THESE WITH YOUR ACTUAL KEYS
-  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  // EmailJS Configuration with environment variable fallback to .env defaults
+  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_y1bwy7x";
+  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_o8b4qye";
+  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "Zr5YJwufABt3trsIV";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -18,6 +18,7 @@ export default function Contact() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', null
+  const [errorMessage, setErrorMessage] = useState("");
 
   // Initialize EmailJS
   useEffect(() => {
@@ -37,15 +38,22 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus(null);
+    setErrorMessage("");
 
     try {
-      // EmailJS template parameters
+      // EmailJS template parameters with comprehensive aliases for any template configuration
       const templateParams = {
+        name: formData.name,
         from_name: formData.name,
+        user_name: formData.name,
+        email: formData.email,
         from_email: formData.email,
+        user_email: formData.email,
+        reply_to: formData.email,
         subject: formData.subject,
         message: formData.message,
-        to_email: "zulkifazher2@gmail.com" // Your email address
+        to_email: "zulkifazher2@gmail.com",
+        to_name: "Zulkif Azher"
       };
 
       // Send email using EmailJS
@@ -56,15 +64,17 @@ export default function Contact() {
         PUBLIC_KEY
       );
 
-      if (response.status === 200) {
+      if (response.status === 200 || response.text === "OK") {
         setSubmitStatus('success');
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         setSubmitStatus('error');
+        setErrorMessage("Service responded with an unexpected status.");
       }
     } catch (error) {
       console.error('Email sending failed:', error);
       setSubmitStatus('error');
+      setErrorMessage(error?.text || error?.message || "Failed to deliver message via EmailJS.");
     } finally {
       setIsSubmitting(false);
     }
@@ -75,7 +85,7 @@ export default function Contact() {
       icon: Mail,
       title: "Email",
       value: "zulkifazher2@gmail.com",
-      link: "mailto:zulkif.azher@example.com"
+      link: "mailto:zulkifazher2@gmail.com"
     },
     {
       icon: Phone,
@@ -102,7 +112,7 @@ export default function Contact() {
     {
       icon: Linkedin,
       name: "LinkedIn",
-      url: "www.linkedin.com/in/zulkif-azher-a750b9372",
+      url: "https://www.linkedin.com/in/zulkif-azher-a750b9372",
       color: "hover:text-blue-400",
       type: "lucide"
     },
@@ -150,13 +160,13 @@ export default function Contact() {
                 viewport={{ once: true }}
               >
                 <label className="block text-[var(--color-text-primary)] font-medium mb-2">Name</label>
-                <input
+                  <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:bg-white/10 transition-all duration-300"
+                  className="w-full px-4 py-3 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-1 focus:ring-[var(--color-accent-primary)] transition-all duration-300"
                   placeholder="Your name"
                 />
               </motion.div>
@@ -174,7 +184,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:bg-white/10 transition-all duration-300"
+                  className="w-full px-4 py-3 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-1 focus:ring-[var(--color-accent-primary)] transition-all duration-300"
                   placeholder="your.email@example.com"
                 />
               </motion.div>
@@ -193,7 +203,7 @@ export default function Contact() {
                 value={formData.subject}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:bg-white/10 transition-all duration-300"
+                className="w-full px-4 py-3 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-1 focus:ring-[var(--color-accent-primary)] transition-all duration-300"
                 placeholder="What's this about?"
               />
             </motion.div>
@@ -211,7 +221,7 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 rows={6}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:bg-white/10 transition-all duration-300 resize-none"
+                className="w-full px-4 py-3 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-lg text-[var(--color-text-primary)] placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-1 focus:ring-[var(--color-accent-primary)] transition-all duration-300 resize-none"
                 placeholder="Tell me about your project or just say hello!"
               />
             </motion.div>
@@ -219,7 +229,7 @@ export default function Contact() {
             <motion.button
               type="submit"
               disabled={isSubmitting}
-              className="w-full px-8 py-4 bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full px-8 py-4 bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               initial={{ opacity: 0, y: 20 }}
@@ -245,9 +255,9 @@ export default function Contact() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-4 p-4 bg-green-600/20 border border-green-500/30 rounded-lg text-green-400 text-center"
+                className="mt-4 p-4 bg-emerald-500/15 border border-emerald-500/30 rounded-xl text-emerald-600 dark:text-emerald-400 text-center font-medium"
               >
-                ✅ Thank you for your message! I'll get back to you soon.
+                ✅ Thank you for your message! I will get back to you soon.
               </motion.div>
             )}
 
@@ -255,9 +265,21 @@ export default function Contact() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-4 p-4 bg-red-600/20 border border-red-500/30 rounded-lg text-red-400 text-center"
+                className="mt-4 p-4 bg-red-500/15 border border-red-500/30 rounded-xl text-red-600 dark:text-red-400 text-center flex flex-col items-center gap-2"
               >
-                ❌ Something went wrong. Please try again or contact me directly at zulkifazher2@gmail.com
+                <p className="font-medium">
+                  ❌ Form submission encountered an issue: {errorMessage || "Network or service error"}.
+                </p>
+                <p className="text-xs text-[var(--color-text-secondary)]">
+                  You can reach me directly via email:
+                </p>
+                <a
+                  href={`mailto:zulkifazher2@gmail.com?subject=${encodeURIComponent(formData.subject || "Message from Portfolio")}&body=${encodeURIComponent(`Hi Zulkif,\n\nName: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium text-xs shadow-md hover:scale-105 active:scale-95 transition-transform"
+                >
+                  <Mail size={15} />
+                  <span>Send via Email Client directly</span>
+                </a>
               </motion.div>
             )}
           </form>

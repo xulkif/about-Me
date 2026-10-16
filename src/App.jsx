@@ -1,6 +1,5 @@
 import Header from "./component/Header/header";
 import Hero from "./component/Hero/hero";
-import {motion} from 'framer-motion'
  
 
 export default function App() {
